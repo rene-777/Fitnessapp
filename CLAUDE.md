@@ -13,7 +13,7 @@ Persönliches Projekt von René: 16-Wochen-Trainingsplan (Bodyweight + Finnlo Bi
 
 ## Wichtige Fakten zum Athleten
 
-56 J., 172 cm, 73,5 kg, gesund. Knie sind der Schwachpunkt: keine Burpee-Squat-Jumps, Tuck-Jumps, Pistols. Normale Goliaz-Burpees (Strecksprung) sind ok. 5 feste Trainingstage Mo–Fr, Samstag Puffer, Sonntag frei, ca. 60 min morgens. Prioritäten: Muskelaufbau/Kraft, dann Fettabbau, Ausdauer später. Seit Dezember 2026 steht ein Laufband (CardioStrong TX90) im Haus: lockere Läufe dort mit Pulsgrenze 140 (der Pulsverlauf des ersten Laufs sieht echt aus, die Gegenprobe per Handzählung steht noch aus; 8 km/h sind derzeit eher Schwelle als locker).
+56 J., 172 cm, 73,5 kg, gesund. Knie sind der Schwachpunkt: keine Burpee-Squat-Jumps, Tuck-Jumps, Pistols. Normale Goliaz-Burpees (Strecksprung) sind ok. 5 feste Trainingstage Mo–Fr, Samstag Puffer, Sonntag frei, ca. 60 min morgens. Prioritäten: Muskelaufbau/Kraft, dann Fettabbau, Ausdauer später. Seit Dezember 2026 steht ein Laufband (cardiostrong TX90 2, Art. CST-TX90-2, Anleitung lokal unter `docs/TX90-Bedienungsanleitung.pdf`) im Haus; Puls über Polar Verity Sense → Garmin Instinct 2X, keine direkte Kopplung mit dem Band: lockere Läufe dort mit Pulsgrenze 140 (der Pulsverlauf des ersten Laufs sieht echt aus, die Gegenprobe per Handzählung steht noch aus; 8 km/h sind derzeit eher Schwelle als locker).
 
 ## App (`app/`)
 
