@@ -137,6 +137,8 @@ Nicht gemacht: Cardio und Ganzkörper + Power. **Danach Pause:** ab 27.11. keine
 
 ## 8. Laufband (seit Dezember 2026)
 
+Gerätedaten, Bedienung, Kopplung und Wartung stehen in `Laufband-TX90.md`; hier geht es um den Einsatz im Plan.
+
 Im Haus steht ein **CardioStrong TX90** (Baujahr 2020). Läufe sind damit wieder planbar; Zone 2 läuft ab jetzt auf dem Laufband statt mit dem Seil (Seil 45/15 bleibt die Alternative), die Burpee-Intervalle bleiben.
 
 **Erster Lauf, Fr 18.12.2026** (Garmin Connect, Puls über den Polar-Armgurt): 5 min mit 6 km/h, 25 min mit 8 km/h; 30:25 min, Ø Puls 144, max. 159, Schrittfrequenz Ø 162, Training Effect aerob 3,7 („Schwelle“), 322 kcal.
