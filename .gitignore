@@ -13,3 +13,6 @@ app/public/img/gen/*.png
 app/public/img/gen/*.jpg
 app/public/img/gen/*_v[0-9].*
 app/public/img/gen/_versuche/
+
+# Anleitung des Laufbands cardiostrong TX90 2 (7 MB, nur lokal; Quelle: resources.fitshop.com)
+docs/TX90-Bedienungsanleitung.pdf
