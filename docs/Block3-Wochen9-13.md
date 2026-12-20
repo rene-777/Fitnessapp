@@ -141,7 +141,11 @@ Im Haus steht ein **CardioStrong TX90** (Baujahr 2020). Läufe sind damit wieder
 
 **Erster Lauf, Fr 18.12.2026** (Garmin Connect, Puls über den Polar-Armgurt): 5 min mit 6 km/h, 25 min mit 8 km/h; 30:25 min, Ø Puls 144, max. 159, Schrittfrequenz Ø 162, Training Effect aerob 3,7 („Schwelle“), 322 kcal.
 
-**Pulsanzeige:** Der User hält die Werte für deutlich zu hoch (gefühlt locker). Beides ist möglich: Ein optischer Armgurt kann beim Laufen auf die Schrittfrequenz einrasten; andererseits sind 8 km/h rund 80 % seines Cooper-Tempos (1950 m in 12 min = 9,75 km/h, 01.10.), und nach drei Wochen Infekt liegt der Puls bei gleichem Tempo meist höher. Geklärt wird es so: direkt nach dem Lauf 15 s am Hals zählen (× 4) und mit der Anzeige vergleichen, beide Werte in die Bemerkung; dazu der Screenshot „Diagramme“ aus Garmin Connect (Verlauf von Puls und Schrittfrequenz). **Bis dahin steuert der Sprechtest** (ganze Sätze ohne Luftholen), nicht der Pulswert.
+**Pulsanzeige:** Der User hielt die Werte für deutlich zu hoch (gefühlt locker). **Diagramme aus Garmin Connect (20.12.):** Der Puls steigt stetig, ohne Sprung: rund 110 nach 3 min, 127 nach 5 min (noch bei 6 km/h), 137 nach 6 min, 145 nach 9 min, 153 nach 12 min, danach langsam weiter auf 155–158. 22 von 30 min im Garmin-Bereich 4 (144–161). Die Schrittfrequenz liegt daneben bei 150–155 in den ersten Minuten und danach gleichmäßig bei 162–165. Ein Messfehler durch Einrasten auf die Schrittfrequenz sähe anders aus (Sprung auf den Schrittwert und dort festhängen); der Puls bleibt aber die ganze Zeit 5–13 Schläge darunter und folgt dem typischen Verlauf einer echten Belastung mit Drift. Die Atemfrequenz steigt parallel auf 37–38 pro Minute (stammt aus demselben Sensor, also kein unabhängiger Beleg). **Einordnung:** Die Messung stimmt wahrscheinlich. 8 km/h sind rund 80 % seines Cooper-Tempos (1950 m in 12 min = 9,75 km/h, 01.10.); dazu drei Wochen Infekt und ein Lauf drinnen ohne Fahrtwind. Dagegen steht sein Gefühl und der höchste bisher gemessene Puls (162 beim Bleep-Test im August): 155–158 über eine Viertelstunde wären dann sehr nah am Maximum. Entschieden wird es durch die Handzählung direkt nach dem Stopp (15 s am Hals × 4) oder die Handsensoren des Laufbands.
+
+**Folge für den Plan:** Die Läufe starten langsamer (6,5–7 km/h nach 5 min Gehen), Pulsgrenze 140, sonst 0,5 km/h zurück; in der App steht dafür „HF 120–140“. Das ist locker bis moderat; strenge Zone 2 (116–128) ginge derzeit nur im Gehen mit Steigung. Ventilator oder offenes Fenster senken den Puls drinnen spürbar.
+
+**Tempo der Uhr:** Garmin schätzt Tempo, Distanz und Leistung auf dem Band aus der Armbewegung und lag daneben (Stufen bis 13 km/h, obwohl das Band auf 8 km/h stand; die gleichbleibende Schrittfrequenz bestätigt das Band). Nach dem Lauf „Kalibrieren und speichern“ wählen und die Distanz vom Laufband eintragen.
 
 ## 9. Wiedereinstieg: Wochen 11 und 12 (ausgearbeitet am 20.12.2026)
 
@@ -152,9 +156,9 @@ Grundlage: Nach drei bis vier Wochen Pause geht wenig Muskelmasse verloren, die 
 | Tag | Einheit | Inhalt |
 |---|---|---|
 | Mo | Beine + Hüfte (leicht) | Kabel-Kniebeuge 2 × 8–10 bis 62,5 lb, RDL 2 × 8–10 bis 110 lb (ohne Pause unten), Split Squat 2 × 8 bis 27,5 lb + Hüftabduktion, Wadenheben + Dead Bug. Kein Sitz-Umbau |
-| Di | Laufband | 5 min gehen (6 km/h), 20 min locker laufen (7,5–8 km/h) |
+| Di | Laufband | 5 min gehen (5,5–6 km/h), 20 min locker traben (6,5–7 km/h), Puls unter 140 |
 | Mi | Oberkörper (leicht) | Schrägdrücken 2 × 10–12 bis 32,5 lb, Pull-Ups 2 × 5–6, Rudern stehend 2 × 8–10 bis 37,5 lb, Latzug einarmig 2 × 10 bis 45 lb + Dead Bug, Sitz abbauen, Face Pulls, Seitheben, Plank 2 × 60 s |
-| Do | Laufband | 5 min gehen, 25 min locker laufen |
+| Do | Laufband | 5 min gehen, 25 min locker traben, gleiches Tempo (0,5 km/h mehr nur, wenn der Puls am Dienstag klar unter 135 blieb) |
 | Fr | Ganzkörper (leicht) | Push-Ups 2 × 15–20 + Latzug eng 2 × 10, Schrägdrücken 2 × 10–12 + einarmiges Rudern 2 × 10, Sitz abbauen, Kabel-Kniebeuge 2 × 8–10, Hüftstrecken, Pallof Press |
 
 **Woche 12 (ab Mo 28.12.): zurück zur gewohnten Woche.** 3 Sätze, 6–10 Wdh., RIR 2–3; die App rechnet die Lasten aus den Sätzen von Woche 11 um, Obergrenzen eine bis zwei Rasten unter dem Stand von vor der Pause.
@@ -164,7 +168,7 @@ Grundlage: Nach drei bis vier Wochen Pause geht wenig Muskelmasse verloren, die 
 | Mo | Beine + Hüfte (Aufbau) | Swings 3 × 10, Kabel-Kniebeuge 3 × 6–8 bis 67,5 lb, RDL 3 × 6–8 bis 120 lb, Split Squat 3 × 8 bis 30 lb + Hüftabduktion, Sitz anbringen, Beinbeuger + Beinstrecker (bis 42,5 lb) |
 | Di | Push (Aufbau) | Schrägdrücken 3 × 8–10 bis 35 lb, Push-Ups 3 × 20–25, Sitz abbauen, Seitheben, Trizepsdrücken bis 17,5 lb, Face Pulls, Plank 2 × 75 s |
 | Mi | Pull (Aufbau) | Pull-Ups 3 × 6–7, Rudern stehend 3 × 6–8 bis 42,5 lb, Latzug einarmig 3 × 8–10 bis 47,5 lb + Hanging Knee Raises, Sitz abbauen, Reverse Flys + Face Pulls, Curls |
-| Do | Cardio | Burpee-Intervalle 6 × 30 s / 60 s bei etwa 80 % (nur bei normaler Nacht-HRV 45–50, sonst weglassen), 25 min Laufband |
+| Do | Cardio | Burpee-Intervalle 6 × 30 s / 60 s bei etwa 80 % (nur bei normaler Nacht-HRV 45–50, sonst weglassen), 25 min Laufband im Tempo der Vorwoche |
 | Fr | Ganzkörper + Power | Push-Ups 3 × 20–25 + Latzug eng, Schrägdrücken 2 × 10–12 mit 32,5 lb + einarmiges Rudern, Sitz abbauen, Swings, Hüftstrecken, Pallof Press, AMRAP 6 locker |
 
 Samstag optional 30 min locker auf dem Laufband als freies Training. Regel für beide Wochen: nur gesund trainieren; bei Schwindel, Druck auf der Brust, ungewohnter Atemnot oder Gliederschmerzen abbrechen.

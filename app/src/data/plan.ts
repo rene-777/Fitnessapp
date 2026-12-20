@@ -605,11 +605,13 @@ const w9: Week = {
 // Power über Kettlebell-Swings. Wunsch des Users (22.11.): Pull-Ups ohne Zusatzlast (erst ab 20 am Stück), normale Push-Ups mit
 // 25–30 je Satz statt Defizit-Push-Ups (Ziel 100 Goliaz-Push-Ups am Stück im 3-Sekunden-Takt). Reihenfolge Mo Beine, Di Push, Mi Pull, Do Cardio, Fr Ganzkörper. Einheiten auf rund 60 min
 // gekürzt (Woche 9 lag bei 67–70 min). Latzug einarmig statt Latzug. Woche 13 (Challenge) folgt nach der Auswertung von Woche 11/12.
-// Laufband (CardioStrong TX90, seit Dezember 2026): Zone 2 läuft dort statt mit dem Seil. Der Polar-Armgurt zeigte beim ersten Lauf
-// (18.12.: 5 min 6 km/h, 25 min 8 km/h) Ø 144 / max. 159; der User hält das für deutlich zu hoch. Bis das geprüft ist, zählt der Sprechtest.
-const TALK_TEST = 'Maßstab ist der Sprechtest (ganze Sätze ohne Luftholen), nicht die Pulsanzeige. Zeigt der Armgurt über 140: direkt danach 15 s am Hals zählen (× 4) und beide Werte in die Bemerkung schreiben. Distanz und Ø Puls eintragen.'
+// Laufband (CardioStrong TX90, seit Dezember 2026): lockere Läufe dort statt Zone 2 mit dem Seil. Erster Lauf 18.12. (5 min 6 km/h,
+// 25 min 8 km/h): Polar-Armgurt Ø 144 / max. 159. Der User hielt das für zu hoch; der Verlauf (Diagramme vom 20.12.: stetiger Anstieg,
+// ab Minute 12 bei 150–158, kein Sprung, nicht auf der Schrittfrequenz 162–165) sieht aber nach echter Belastung aus. 8 km/h sind damit
+// derzeit eher Schwelle als locker: Tempo runter, Pulsgrenze 140, Gegenprobe per Handzählung. Strenge Zone 2 (116–128) ginge nur im Gehen.
+const TALK_TEST = 'Locker heißt: ganze Sätze ohne Luftholen und Pulsanzeige unter 140. Steigt sie darüber: 0,5 km/h langsamer. Gegenprobe für den Armgurt: direkt nach dem Stopp 15 s am Hals zählen (× 4) und beide Werte in die Bemerkung schreiben. Distanz und Ø Puls eintragen.'
 const treadmill = (label: string, minutes: number, description: string): Segment =>
-  ({ type: 'cardio', label, minutes, exerciseId: 'laufen-z2', description: `Laufband: ${description}`, hrZone: '116–128', alternative: `Ohne Laufband: ${minutes} min Seil 45 s / 15 s.`, altWorkSec: 45, altRestSec: 15 })
+  ({ type: 'cardio', label, minutes, exerciseId: 'laufen-z2', description: `Laufband: ${description}`, hrZone: '120–140', alternative: `Ohne Laufband: ${minutes} min Seil 45 s / 15 s.`, altWorkSec: 45, altRestSec: 15 })
 
 const ELBOW_RULE = 'Griffe nur in der tiefen Hocke aufnehmen und ablassen (rechter Ellenbogen).'
 function buildBlock3Week(n: 10 | 13 | 14): Week {
@@ -686,7 +688,7 @@ function buildBlock3Week(n: 10 | 13 | 14): Week {
           { type: 'interval', label: 'A', rounds: intervals, workSec: 30, restSec: 60, exerciseId: 'burpee', description: `${intervals} × 30 s Burpees zügig / 60 s gehen. Puls am Ende der Runden 141–153. Wiederholungen je Runde in der Pause eintragen.`, alternative: 'Meldet sich die Schulter: Seil schnell. Bei Knieschmerz: Mountain Climbers.' },
           first
             ? { type: 'cardio', label: 'B', minutes: z2, exerciseId: 'laufen-z2', description: 'Zone 2. Standard drinnen: Seil 45 s / 15 s. Draußen durchgehend laufen bleibt möglich.', hrZone: '116–128', alternative: `Indoor: ${z2} min Seil 45 s / 15 s.`, altWorkSec: 45, altRestSec: 15 }
-            : treadmill('B', z2, `${z2} min locker laufen mit 7,5–8,5 km/h. ${TALK_TEST}`),
+            : treadmill('B', z2, `${z2} min locker laufen im Tempo der letzten Läufe, höchstens 0,5 km/h schneller. ${TALK_TEST}`),
           COOL_CARDIO,
         ],
       },
@@ -735,11 +737,11 @@ const w11: Week = {
       ],
     },
     {
-      key: 'w11-lauf1', weekday: 2, title: 'Laufband: locker laufen', kind: 'cardio', minutes: 40, focus: '5 min gehen, 20 min laufen',
-      note: 'Etwas kürzer als dein Test vom 18.12. Tempo so, dass du dich unterhalten könntest. Knie im Kurz-Check über 2: nur zügig gehen (6 km/h, wenn möglich mit Steigung).',
+      key: 'w11-lauf1', weekday: 2, title: 'Laufband: locker laufen', kind: 'cardio', minutes: 40, focus: '5 min gehen, 20 min traben, Puls unter 140',
+      note: 'Kürzer und langsamer als dein Test vom 18.12.: Der Pulsverlauf dort (stetig auf 150–158) sieht nach echter Belastung aus, 8 km/h waren eher Schwelle als locker. Heute 6,5–7 km/h und Puls unter 140. Knie im Kurz-Check über 2: nur zügig gehen (6 km/h, wenn möglich mit Steigung).',
       segments: [
         WARM_CARDIO,
-        treadmill('A', 25, `5 min gehen mit 6 km/h, dann 20 min locker laufen mit 7,5–8 km/h. ${TALK_TEST}`),
+        treadmill('A', 25, `5 min gehen mit 5,5–6 km/h, dann 20 min locker traben mit 6,5–7 km/h. ${TALK_TEST}`),
         COOL_CARDIO,
       ],
     },
@@ -760,11 +762,11 @@ const w11: Week = {
       ],
     },
     {
-      key: 'w11-lauf2', weekday: 4, title: 'Laufband: locker laufen', kind: 'cardio', minutes: 45, focus: '5 min gehen, 25 min laufen',
-      note: 'Wie am Dienstag, fünf Minuten länger. War der Dienstag anstrengend oder melden sich die Knie: bei 20 min bleiben.',
+      key: 'w11-lauf2', weekday: 4, title: 'Laufband: locker laufen', kind: 'cardio', minutes: 45, focus: '5 min gehen, 25 min traben, Puls unter 140',
+      note: 'Wie am Dienstag, fünf Minuten länger, gleiches Tempo. Blieb der Puls am Dienstag klar unter 135: 0,5 km/h schneller. War der Dienstag anstrengend oder melden sich die Knie: bei 20 min bleiben.',
       segments: [
         WARM_CARDIO,
-        treadmill('A', 30, `5 min gehen mit 6 km/h, dann 25 min locker laufen mit 7,5–8 km/h. ${TALK_TEST}`),
+        treadmill('A', 30, `5 min gehen mit 5,5–6 km/h, dann 25 min locker traben mit 6,5–7 km/h. ${TALK_TEST}`),
         COOL_CARDIO,
       ],
     },
@@ -838,7 +840,7 @@ const w12: Week = {
       segments: [
         WARM_CARDIO,
         { type: 'interval', label: 'A', rounds: 6, workSec: 30, restSec: 60, exerciseId: 'burpee', description: '6 × 30 s Burpees kontrolliert / 60 s gehen, etwa 80 % deines gewohnten Tempos. Wiederholungen je Runde in der Pause eintragen.', alternative: 'Meldet sich die Schulter: Seil schnell. Bei Knieschmerz: Mountain Climbers.' },
-        treadmill('B', 25, `25 min locker laufen mit 7,5–8 km/h. ${TALK_TEST}`),
+        treadmill('B', 25, `25 min locker laufen im Tempo der Vorwoche, höchstens 0,5 km/h schneller. ${TALK_TEST}`),
         COOL_CARDIO,
       ],
     },

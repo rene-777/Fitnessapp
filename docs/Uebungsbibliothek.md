@@ -374,8 +374,9 @@ Der User hat von Anfang an ein Zubehör-Set mit einer Öse je Teil: **Doppel-D-G
 - **Knie:** Bei Schmerz auf Marschieren mit Armzug wechseln.
 
 ### Laufen Zone 2
-- **Laufband (CardioStrong TX90, seit Dezember 2026):** 5 min gehen mit 6 km/h, dann locker laufen mit 7,5–8,5 km/h. Sicherheitsclip anstecken, nicht an den Griffen festhalten. Ohne Laufband: draußen oder Seil 45 s / 15 s.
-- **Steuerung:** Sprechtest (ganze Sätze ohne Luftholen). Herzfrequenz als Richtwert 116–128 (Polar-Armgurt, gekoppelt mit der Garmin-Uhr); wirkt die Anzeige zu hoch, direkt nach dem Lauf 15 s am Hals zählen (× 4) und vergleichen.
+- **Laufband (CardioStrong TX90, seit Dezember 2026):** 5 min gehen mit 5,5–6 km/h, dann locker traben; Start im Dezember 2026 bei 6,5–7 km/h. Sicherheitsclip anstecken, nicht an den Griffen festhalten, Ventilator oder offenes Fenster. Ohne Laufband: draußen oder Seil 45 s / 15 s.
+- **Steuerung:** Sprechtest (ganze Sätze ohne Luftholen) und Puls unter 140 (Polar-Armgurt, gekoppelt mit der Garmin-Uhr); darüber 0,5 km/h langsamer. Strenge Zone 2 (116–128) ginge derzeit nur im Gehen mit Steigung. Gegenprobe für den Armgurt: direkt nach dem Stopp 15 s am Hals zählen (× 4).
+- **Garmin:** Tempo und Distanz auf dem Band sind geschätzt; nach dem Lauf „Kalibrieren und speichern“ und die Distanz vom Laufband eintragen.
 - **Knie:** Melden sie sich, zügig gehen statt laufen (6 km/h, wenn möglich mit Steigung).
 - **Walk-Run (Woche 1–2):** 3 min laufen, 1 min gehen. Ab Woche 3 durchgehend.
 - **Technik:** Kurze Schritte, hohe Frequenz (ca. 170–180 Schritte pro Minute), Fuß unter dem Körper aufsetzen, nicht weit vorn. Das schont die Knie.

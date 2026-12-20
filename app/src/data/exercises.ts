@@ -435,8 +435,8 @@ export const EXERCISES: Exercise[] = [
     id: 'laufen-z2', name: 'Laufen Zone 2', category: 'cardio',
     primary: ['cardio'], secondary: ['waden', 'quadrizeps'], loadType: 'none', unit: 'meters',
     equipment: 'Laufband (CardioStrong TX90) oder draußen, Polar-Armgurt',
-    steps: ['Laufband: 5 min gehen mit 6 km/h, dann locker laufen mit 7,5–8,5 km/h.', 'Maßstab ist der Sprechtest: Du kannst in ganzen Sätzen sprechen. Herzfrequenz als Richtwert 116–128.', 'Kurze Schritte, hohe Frequenz (170–180 pro Minute), Fuß unter dem Körper aufsetzen.'],
-    tips: ['Sicherheitsclip anstecken, in der Mitte des Bandes laufen, nicht an den Griffen festhalten.', 'Wirkt die Pulsanzeige zu hoch: direkt nach dem Lauf 15 s am Hals zählen (× 4) und vergleichen.'],
+    steps: ['Laufband: 5 min gehen mit 5,5–6 km/h, dann locker traben; Start im Dezember 2026 bei 6,5–7 km/h.', 'Locker heißt: Du kannst in ganzen Sätzen sprechen und der Puls bleibt unter 140. Strenge Zone 2 (116–128) erreichst du derzeit nur im Gehen mit Steigung.', 'Kurze Schritte, hohe Frequenz (170–180 pro Minute), Fuß unter dem Körper aufsetzen.'],
+    tips: ['Sicherheitsclip anstecken, in der Mitte des Bandes laufen, nicht an den Griffen festhalten.', 'Gegenprobe für den Armgurt: direkt nach dem Stopp 15 s am Hals zählen (× 4) und vergleichen.', 'Ventilator oder offenes Fenster: ohne Fahrtwind steigt der Puls drinnen bei gleichem Tempo spürbar höher.', 'Garmin schätzt Tempo und Distanz auf dem Band aus der Armbewegung (am 18.12. bis 13 km/h statt 8). Nach dem Lauf „Kalibrieren und speichern“ wählen und die Distanz vom Laufband eintragen.'],
     knee: 'Melden sich die Knie: zügig gehen statt laufen (6 km/h, wenn möglich mit Steigung).',
   },
   {
