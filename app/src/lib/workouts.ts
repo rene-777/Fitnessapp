@@ -77,6 +77,9 @@ export const isMobilityWorkout = (w: Workout) => isMobilityKey(w.sessionKey)
 /** Alles, was keine Plan-Einheit ist. */
 export const isExtraWorkout = (w: Workout) => isFreeWorkout(w) || isMobilityWorkout(w)
 
+/** Letzte Planwoche, in der eine Plan-Einheit eingetragen ist (0 = noch keine). */
+export const lastTrainedWeek = (workouts: Workout[]) => workouts.reduce((a, w) => (!w.deleted && !isExtraWorkout(w) && w.week > a ? w.week : a), 0)
+
 export async function getOrCreateFreeWorkout(profileId: string, date: string, week: number): Promise<Workout> {
   const existing = await findWorkout(profileId, FREE_SESSION_KEY, date)
   if (existing && existing.date === date) return existing

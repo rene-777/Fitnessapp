@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { saveProfile, useProfile, useSettings } from '../hooks/useProfile'
-import { calOf, withoutPause } from '../lib/planShift'
+import { calOf, missedWeeks, withoutPause } from '../lib/planShift'
+import MissedWeeksCard from '../components/MissedWeeksCard'
 import { backupStatus } from '../lib/backup'
 import { exportToFile } from '../lib/exportImport'
 import { EXERCISE_MAP } from '../data/exercises'
 import { WEEKS, weekByNumber } from '../data/plan'
 import { fmtLb, kgToLb } from '../lib/bioforce'
 import { fmtPerWeek, weightTrend } from '../lib/bodyTrend'
-import { withoutEmpty } from '../lib/workouts'
+import { lastTrainedWeek, withoutEmpty } from '../lib/workouts'
 import { fmtBody } from '../lib/decimal'
 import { latestKnee, latestRecord, lastPerformance, nextMilestone, planProgress, sessionStreak, totals } from '../lib/dashboard'
 import { WEEKDAY_SHORT, dateOf, fmtDate, fmtDateLong, fmtSec, mondayOfWeek, parseISO, today, weekdayOf, type Cal } from '../lib/dates'
@@ -71,6 +72,8 @@ export default function Today() {
     () => (settings && workouts && sets && body ? backupStatus(settings.lastExportAt, [...workouts, ...sets, ...body], new Date().toISOString()) : undefined),
     [settings, workouts, sets, body],
   )
+
+  const missed = useMemo(() => (profile && workouts ? missedWeeks(lastTrainedWeek(workouts), WEEKS.length, calOf(profile), date) : undefined), [profile, workouts, date])
 
   if (!profile || !info) return null
   const inPlan = info.week > 0 && info.week <= WEEKS.length
@@ -166,6 +169,8 @@ export default function Today() {
           </div>
         )
       })()}
+
+      {missed && <MissedWeeksCard profile={profile} missed={missed} />}
 
       {info.kind === 'pause' && (
         <div className="card !border-accent/60 space-y-3">

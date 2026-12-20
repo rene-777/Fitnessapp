@@ -5,7 +5,8 @@ import { nextMilestone, planProgress, sessionStreak } from './dashboard'
 import { dateOf, isPausedDate, mondayOf, mondayOfWeek, planWeekOf, weekdayOf } from './dates'
 import { photoSchedule } from './photos'
 import { dayInfo } from './planEngine'
-import { calOf, withMove, withPause, withoutMoves, withoutPause } from './planShift'
+import { calOf, missedWeeks, resumeMonday, withMove, withPause, withPausesUntil, withoutMoves, withoutPause } from './planShift'
+import { lastTrainedWeek } from './workouts'
 import { frequencyByWeek } from './stats'
 
 const START = '2026-09-21'
@@ -55,12 +56,12 @@ describe('Woche pausieren', () => {
     // Der Fortschritt steht in der Pause still
     expect(planProgress('2026-12-20', cal)).toBe(planProgress('2026-12-24', cal))
     expect(planProgress('2026-12-28', cal)).toBeGreaterThan(planProgress('2026-12-24', cal))
-    expect(planProgress('2027-01-24', cal)).toBe(1)
+    expect(planProgress('2027-02-07', cal)).toBe(1)
     expect(planProgress('2026-11-17', calOf(base))).toBeCloseTo(58 / (WEEKS.length * 7))
-    // Letzte Woche (17) beginnt eine Woche später
-    expect(nextMilestone('2027-01-10', cal)?.week).toBe(17)
-    expect(nextMilestone('2027-01-10', cal)?.days).toBe(8)
-    expect(photoSchedule(cal).find((c) => c.week === 14)?.date).toBe('2026-12-28')
+    // Letzte Woche (19) beginnt eine Woche später
+    expect(nextMilestone('2027-01-24', cal)?.week).toBe(19)
+    expect(nextMilestone('2027-01-24', cal)?.days).toBe(8)
+    expect(photoSchedule(cal).find((c) => c.week === 16)?.date).toBe('2027-01-11')
     expect(photoSchedule(cal).find((c) => c.week === 9)?.date).toBe('2026-11-16')
   })
 
@@ -77,6 +78,55 @@ describe('Woche pausieren', () => {
     const w = { id: 'w', profileId: 'p', date: '2026-12-23', week: 14, sessionKey: 'x', title: '', status: 'fertig' as const, updatedAt: '' }
     expect(frequencyByWeek([w], cal, 14)[13].done).toBe(1)
     expect(frequencyByWeek([w], cal, 14)[12].done).toBe(0)
+  })
+})
+
+describe('Ausgefallene Wochen nachträglich pausieren', () => {
+  it('der Plan läuft am Montag der laufenden Woche wieder an, am Sonntag am folgenden', () => {
+    expect(resumeMonday('2026-12-20')).toBe('2026-12-21') // Sonntag
+    expect(resumeMonday('2026-12-21')).toBe('2026-12-21')
+    expect(resumeMonday('2026-12-26')).toBe('2026-12-21')
+  })
+
+  it('drei Wochen ohne Training: Woche 11 rückt vom 30.11. auf den 21.12., frühere Wochen bleiben', () => {
+    const p = withPausesUntil(base, '2026-11-30', '2026-12-21')
+    expect(p.pauses).toEqual(['2026-11-30', '2026-12-07', '2026-12-14'])
+    const cal = calOf(p)
+    expect(mondayOfWeek(cal, 10)).toBe('2026-11-23')
+    expect(mondayOfWeek(cal, 11)).toBe('2026-12-21')
+    expect(planWeekOf('2026-12-21', cal)).toBe(11)
+    expect(dayInfo('2026-12-10', cal).kind).toBe('pause')
+    expect(dayInfo('2026-12-21', cal)).toMatchObject({ kind: 'training', week: 11 })
+    expect(dayInfo('2026-12-21', cal).session?.key).toBe('w11-beine')
+    expect(mondayOfWeek(cal, WEEKS.length)).toBe('2027-02-15')
+  })
+
+  it('erkennt die Lücke nach der letzten trainierten Woche und verschwindet nach dem Pausieren', () => {
+    const cal = calOf(base)
+    // Letzte Plan-Einheit in Woche 10, heute So 20.12. oder Mo 21.12.: Wochen 11–13 sind ausgefallen
+    for (const day of ['2026-12-20', '2026-12-21', '2026-12-23']) {
+      expect(missedWeeks(10, WEEKS.length, cal, day)).toEqual({ week: 11, from: '2026-11-30', until: '2026-12-21', count: 3 })
+    }
+    const m = missedWeeks(10, WEEKS.length, cal, '2026-12-21')!
+    expect(missedWeeks(10, WEEKS.length, calOf(withPausesUntil(base, m.from, m.until)), '2026-12-21')).toBeUndefined()
+    // Die Folgewoche läuft noch (auch am Sonntag): nichts ausgefallen. Noch nie trainiert oder Plan zu Ende: ebenfalls nichts
+    expect(missedWeeks(10, WEEKS.length, cal, '2026-12-03')).toBeUndefined()
+    expect(missedWeeks(10, WEEKS.length, cal, '2026-12-06')).toBeUndefined()
+    expect(missedWeeks(10, WEEKS.length, cal, '2026-12-07')).toMatchObject({ week: 11, count: 1 })
+    expect(missedWeeks(0, WEEKS.length, cal, '2026-12-21')).toBeUndefined()
+    expect(missedWeeks(WEEKS.length, WEEKS.length, cal, '2027-06-01')).toBeUndefined()
+  })
+
+  it('letzte trainierte Woche: freie Trainings, Mobility und gelöschte Einträge zählen nicht', () => {
+    const w = (week: number, sessionKey: string, deleted?: boolean) => ({ id: sessionKey + week, profileId: 'p', date: '', week, sessionKey, title: '', status: 'fertig' as const, updatedAt: '', deleted })
+    expect(lastTrainedWeek([])).toBe(0)
+    expect(lastTrainedWeek([w(9, 'w9-acc'), w(10, 'w10-pull'), w(12, 'frei'), w(13, 'mob-hip'), w(11, 'w11-beine', true)])).toBe(10)
+  })
+
+  it('schon eingetragene Pausen bleiben, ohne Lücke ändert sich nichts', () => {
+    const one = withPause(base, '2026-12-07')
+    expect(withPausesUntil(one, '2026-11-30', '2026-12-21').pauses).toEqual(['2026-11-30', '2026-12-07', '2026-12-14'])
+    expect(withPausesUntil(base, '2026-12-21', '2026-12-21')).toBe(base)
   })
 })
 

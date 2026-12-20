@@ -374,7 +374,9 @@ Der User hat von Anfang an ein Zubehör-Set mit einer Öse je Teil: **Doppel-D-G
 - **Knie:** Bei Schmerz auf Marschieren mit Armzug wechseln.
 
 ### Laufen Zone 2
-- **Herzfrequenz:** 116–128 (Polar-Armgurt, gekoppelt mit der Garmin-Uhr). Test: Du kannst in ganzen Sätzen sprechen.
+- **Laufband (CardioStrong TX90, seit Dezember 2026):** 5 min gehen mit 6 km/h, dann locker laufen mit 7,5–8,5 km/h. Sicherheitsclip anstecken, nicht an den Griffen festhalten. Ohne Laufband: draußen oder Seil 45 s / 15 s.
+- **Steuerung:** Sprechtest (ganze Sätze ohne Luftholen). Herzfrequenz als Richtwert 116–128 (Polar-Armgurt, gekoppelt mit der Garmin-Uhr); wirkt die Anzeige zu hoch, direkt nach dem Lauf 15 s am Hals zählen (× 4) und vergleichen.
+- **Knie:** Melden sie sich, zügig gehen statt laufen (6 km/h, wenn möglich mit Steigung).
 - **Walk-Run (Woche 1–2):** 3 min laufen, 1 min gehen. Ab Woche 3 durchgehend.
 - **Technik:** Kurze Schritte, hohe Frequenz (ca. 170–180 Schritte pro Minute), Fuß unter dem Körper aufsetzen, nicht weit vorn. Das schont die Knie.
 

@@ -77,7 +77,7 @@ export async function photoDates(profileId: string): Promise<string[]> {
   return (keys as unknown as [string, string][]).map((k) => k[1]).sort()
 }
 
-// ---- Termine: Start und die Blockgrenzen (Montag der Wochen 1, 5, 9, 14 und 18 = nach Woche 17; Block 3 hat seit 15.11.2026 fünf Wochen) ----
+// ---- Termine: Start und die Blockgrenzen (Montag der Wochen 1, 5, 9, 16 und 20 = nach Woche 19; Block 3 hat seit dem Wiedereinstieg vom 20.12.2026 sieben Wochen) ----
 
 export interface PhotoCheck {
   label: string
@@ -99,7 +99,7 @@ export function photoSchedule(start: Cal): PhotoCheck[] {
     const date = mondayOfWeek(start, week)
     return { label, week, date, from: addDays(date, -3), to: addDays(date, LAST_WINDOW_DAYS) }
   }
-  const list = [mk('Start', 1), mk('Nach Block 1', 5), mk('Nach Block 2', 9), mk('Nach Block 3', 14), mk('Ende', 18)]
+  const list = [mk('Start', 1), mk('Nach Block 1', 5), mk('Nach Block 2', 9), mk('Nach Block 3', 16), mk('Ende', 20)]
   return list.map((c, i) => (i + 1 < list.length ? { ...c, to: addDays(list[i + 1].from, -1) } : c))
 }
 

@@ -8,8 +8,8 @@ export const DEFAULT_START = '2026-09-21'
 export const BLOCKS: Block[] = [
   { number: 1, name: 'Fundament', weeks: [1, 2, 3, 4], focus: 'Technik an der Bio Force, Einstufung, Hypertrophie-Basis, Knie-Aufbau', repRange: '8–12 Wdh., 1–2 RIR' },
   { number: 2, name: 'Hypertrophie', weeks: [5, 6, 7, 8], focus: 'Muskelaufbau mit Schwerpunkt obere Brust, Schultern, Beine', repRange: '6–10 Wdh., 0–2 RIR' },
-  { number: 3, name: 'Kraft & Power', weeks: [9, 10, 11, 12, 13], focus: 'Übergangswoche (Woche 9), dann Maximalkraft, Explosivität, Ausdauer hochfahren', repRange: '4–6 Wdh., 2–3 RIR + Power' },
-  { number: 4, name: 'Transformation', weeks: [14, 15, 16, 17], focus: 'Kraft halten, Hypertrophie-Intensivierung, Fettabbau, HIIT ≥ 75 min/Woche', repRange: '6–10 Wdh., 0–1 RIR' },
+  { number: 3, name: 'Kraft & Power', weeks: [9, 10, 11, 12, 13, 14, 15], focus: 'Übergangswoche (9), Kraft (10, 13, 14), Wiedereinstieg nach dem Infekt (11, 12), Challenge (15)', repRange: '4–6 Wdh., 2–3 RIR + Power' },
+  { number: 4, name: 'Transformation', weeks: [16, 17, 18, 19], focus: 'Kraft halten, Hypertrophie-Intensivierung, Fettabbau, HIIT ≥ 75 min/Woche', repRange: '6–10 Wdh., 0–1 RIR' },
 ]
 
 // Wochenziele der Kraftausdauer-Challenge (Woche 4): Faktor × Benchmark
@@ -596,34 +596,43 @@ const w9: Week = {
   ],
 }
 
-// ---------- Block 3: Kraft & Power (Wochen 10–12) ----------
+// ---------- Block 3: Kraft & Power (Wochen 10, 13 und 14) ----------
+// Seit dem 20.12.2026 liegen die Stufen 2 und 3 auf den Wochen 13 und 14: nach Woche 10 kamen gut drei Wochen Pause (Infekt),
+// die Wochen 11 und 12 sind jetzt der Wiedereinstieg (siehe unten). Zone 2 läuft ab Woche 13 auf dem Laufband.
 // Ausgearbeitet am 22.11.2026 nach der Übergangswoche (Export vom 22.11.). Rechte Schulter und rechter Ellenbogen sind in Ruhe
 // noch leicht spürbar, in Bewegung besser. Deshalb: Beine und Ziehen starten schwer (4–6 Wdh., RIR 2–3), das Drücken wird über
 // drei Wochen aufgebaut (Obergrenzen über maxLb), Dips erst ab Woche 11, kein Drücken über Kopf, keine explosiven Drück-Übungen.
 // Power über Kettlebell-Swings. Wunsch des Users (22.11.): Pull-Ups ohne Zusatzlast (erst ab 20 am Stück), normale Push-Ups mit
 // 25–30 je Satz statt Defizit-Push-Ups (Ziel 100 Goliaz-Push-Ups am Stück im 3-Sekunden-Takt). Reihenfolge Mo Beine, Di Push, Mi Pull, Do Cardio, Fr Ganzkörper. Einheiten auf rund 60 min
 // gekürzt (Woche 9 lag bei 67–70 min). Latzug einarmig statt Latzug. Woche 13 (Challenge) folgt nach der Auswertung von Woche 11/12.
+// Laufband (CardioStrong TX90, seit Dezember 2026): Zone 2 läuft dort statt mit dem Seil. Der Polar-Armgurt zeigte beim ersten Lauf
+// (18.12.: 5 min 6 km/h, 25 min 8 km/h) Ø 144 / max. 159; der User hält das für deutlich zu hoch. Bis das geprüft ist, zählt der Sprechtest.
+const TALK_TEST = 'Maßstab ist der Sprechtest (ganze Sätze ohne Luftholen), nicht die Pulsanzeige. Zeigt der Armgurt über 140: direkt danach 15 s am Hals zählen (× 4) und beide Werte in die Bemerkung schreiben. Distanz und Ø Puls eintragen.'
+const treadmill = (label: string, minutes: number, description: string): Segment =>
+  ({ type: 'cardio', label, minutes, exerciseId: 'laufen-z2', description: `Laufband: ${description}`, hrZone: '116–128', alternative: `Ohne Laufband: ${minutes} min Seil 45 s / 15 s.`, altWorkSec: 45, altRestSec: 15 })
+
 const ELBOW_RULE = 'Griffe nur in der tiefen Hocke aufnehmen und ablassen (rechter Ellenbogen).'
-function buildBlock3Week(n: 10 | 11 | 12): Week {
+function buildBlock3Week(n: 10 | 13 | 14): Week {
   const first = n === 10
+  const second = n === 13 // erste schwere Woche nach dem Wiedereinstieg
   const main = first ? 3 : 4 // Sätze der schweren Hauptübungen
-  const intervals = n === 10 ? 8 : n === 11 ? 9 : 10
+  const intervals = n === 14 ? 9 : 8
   const z2 = first ? 20 : 25
   // Schrägdrücken: Aufbau in drei Stufen, nur weiter, wenn die Nächte ruhig bleiben
   const press = n === 10
     ? { sets: 3, min: 8, max: 10, cap: 40, light: 35, hint: '37,5–40 lb (letzte Woche 35 lb × 12)' }
-    : n === 11
-      ? { sets: 3, min: 6, max: 8, cap: 45, light: 40, hint: '42,5–45 lb, wenn Woche 10 ohne Nachwirkung blieb; sonst die Last der Vorwoche' }
-      : { sets: 4, min: 5, max: 6, cap: 47.5, light: 42.5, hint: '45–47,5 lb, wenn Woche 11 ohne Nachwirkung blieb; sonst die Last der Vorwoche. 52,5 lb war das 5RM, dort noch nicht hin' }
+    : second
+      ? { sets: 3, min: 6, max: 8, cap: 42.5, light: 37.5, hint: '40–42,5 lb, wenn der Wiedereinstieg ohne Nachwirkung blieb; sonst die Last der Vorwoche' }
+      : { sets: 4, min: 5, max: 6, cap: 45, light: 40, hint: '42,5–45 lb, wenn Woche 13 ohne Nachwirkung blieb; sonst die Last der Vorwoche. 52,5 lb war das 5RM, dort noch nicht hin' }
   const pressForm = 'Sitz höchste Position, Griffe zweite Position von außen, Ellenbogen 45° am Körper'
   return {
     number: n,
-    title: first ? 'Block 3 Start: schwer ziehen und beugen, Drücken im Aufbau' : n === 11 ? 'Kraft: volle Sätze' : 'Kraft: letzte Stufe vor der Challenge',
+    title: first ? 'Block 3 Start: schwer ziehen und beugen, Drücken im Aufbau' : second ? 'Kraft: volle Sätze' : 'Kraft: letzte Stufe vor der Challenge',
     note: first
       ? `Hauptübungen 4–6 Wdh. bei RIR 2–3 mit langen Pausen, diese Woche 3 Sätze. Das Drücken bleibt im Aufbau (Schrägdrücken bis 40 lb, Push-Ups statt Dips, nichts über Kopf). ${SHOULDER_RULE} Power: Kettlebell-Swings am Montag und Freitag. Einheiten rund 60 min. Fotos am Montag vor dem Training.`
-      : n === 11
-        ? `Hauptübungen mit 4 Sätzen, 4–6 Wdh. bei RIR 2–3. Schrägdrücken bis 45 lb, Dips wieder dabei (ohne Tempo, 3 in Reserve). ${SHOULDER_RULE}`
-        : `Wie Woche 11, Lasten nach Vorschlag der App. Schrägdrücken bis 47,5 lb. ${SHOULDER_RULE} Danach Woche 13: Challenge und Mobility-Check.`,
+      : second
+        ? `Block 3 geht weiter: Hauptübungen mit 4 Sätzen, 4–6 Wdh. bei RIR 2–3, höchstens die Lasten von vor der Pause (Kniebeuge 72,5 lb, Rudern 45 lb). Schrägdrücken bis 42,5 lb, Dips wieder dabei (ohne Tempo, 3 in Reserve). Zone 2 auf dem Laufband, Samstag optional 30 min locker laufen. ${SHOULDER_RULE}`
+        : `Wie Woche 13, Lasten nach Vorschlag der App. Schrägdrücken bis 45 lb. ${SHOULDER_RULE} Danach Woche 15: Challenge und Mobility-Check.`,
     sessions: [
       {
         key: `w${n}-beine`, weekday: 1, title: 'Beine + Hüfte (Kraft)', kind: 'kraft', minutes: 60, focus: 'Kniebeuge schwer, RDL mit Pause, Power',
@@ -631,7 +640,7 @@ function buildBlock3Week(n: 10 | 11 | 12): Week {
         segments: [
           WARM_LEGS,
           straight('Power', [reps('kb-swing', 3, 10, 10, { loadHint: 'Kettlebell 8 kg, explosiv aus der Hüfte, jede Wiederholung so schnell wie die erste. Kein Ermüdungssatz' })], 60),
-          straight('A', [reps('kabel-kniebeuge', main, 4, 6, { rir: '2–3', tempo: '3-1-1', maxLb: first ? 72.5 : undefined, loadHint: first ? '70–72,5 lb (letzte Woche 70 lb × 8 bei RIR 2)' : 'Gehen alle Sätze mit 6 bei RIR 2: eine Raste mehr' })], 150),
+          straight('A', [reps('kabel-kniebeuge', main, 4, 6, { rir: '2–3', tempo: '3-1-1', maxLb: first || second ? 72.5 : undefined, loadHint: first ? '70–72,5 lb (letzte Woche 70 lb × 8 bei RIR 2)' : second ? '70–72,5 lb (vor der Pause 72,5 lb × 6 bei RIR 2)' : 'Gehen alle Sätze mit 6 bei RIR 2: eine Raste mehr' })], 150),
           straight('B', [reps('rdl', 3, 6, 8, { rir: '2', tempo: '3-2-1', maxLb: 125, loadHint: '125 lb (Ende der Skala): 3 s ablassen, unten 2 s halten. Gehen 3 × 8 mit 2+ RIR: Pause auf 3 s verlängern' })], 120),
           superset('C', [reps('split-squat', 3, 6, 8, { perSide: true, rir: '2' }), reps('hueftabduktion', 2, 15, 15, { perSide: true })], 30, 75),
           SEAT_ON,
@@ -646,7 +655,7 @@ function buildBlock3Week(n: 10 | 11 | 12): Week {
           WARM_PUSH,
           straight('A', [reps('schraegdruecken', press.sets, press.min, press.max, { rir: '2–3', tempo: '3-1-1', maxLb: press.cap, loadHint: `${press.hint}. ${pressForm}` })], 150),
           first
-            ? straight('B', [reps('pushup', 3, 25, 30, { rir: '2–3', loadHint: 'Goliaz-Push-Ups im 3-Sekunden-Takt, Ellenbogen nah am Körper (Ziel: 100 am Stück). Dips kommen in Woche 11 zurück' })], 90)
+            ? straight('B', [reps('pushup', 3, 25, 30, { rir: '2–3', loadHint: 'Goliaz-Push-Ups im 3-Sekunden-Takt, Ellenbogen nah am Körper (Ziel: 100 am Stück). Dips kommen später zurück' })], 90)
             : straight('B', [reps('dips', 3, 8, 10, { rir: '3', loadHint: 'Ohne Tempo, Tiefe knapp unter 90°, 3 in Reserve lassen. Kein Satz bis zum Versagen' })], 120),
           SEAT_OFF,
           straight('C', [reps('seitheben', 2, 12, 15, { perSide: true, rir: '2', maxLb: 12.5, loadHint: '12,5 lb, nur bis Schulterhöhe und leicht nach vorn versetzt' })], 45),
@@ -660,22 +669,24 @@ function buildBlock3Week(n: 10 | 11 | 12): Week {
         key: `w${n}-pull`, weekday: 3, title: 'Pull (Kraft)', kind: 'kraft', minutes: 60, focus: 'Pull-Ups 4 × 8, Rudern schwer',
         segments: [
           WARM_PULL,
-          straight('A', [reps('pullup', 4, 7, 8, { rir: '1–2', loadHint: 'Ohne Zusatzlast (die kommt erst, wenn 20 am Stück gehen). Ziel 4 × 8, bisher 8/7/8/7. Gehen 4 × 8: nächstes Mal 9 im ersten Satz' })], 150),
-          straight('B', [reps('rudern-stehend', main, 4, 6, { rir: '2–3', maxLb: first ? 45 : undefined, loadHint: first ? '45 lb (letzte Woche 40 lb × 8, 5RM war 50)' : 'Gehen alle Sätze mit 6 bei RIR 2: eine Raste mehr' })], 150),
+          straight('A', [reps('pullup', 4, 7, 8, { rir: '1–2', loadHint: first ? 'Ohne Zusatzlast (die kommt erst, wenn 20 am Stück gehen). Ziel 4 × 8, bisher 8/7/8/7. Gehen 4 × 8: nächstes Mal 9 im ersten Satz' : 'Ohne Zusatzlast. Vor der Pause 4 × 8, der letzte Satz ohne Reserve. Gehen wieder 4 × 8 mit 1 in Reserve: nächstes Mal 9 im ersten Satz' })], 150),
+          straight('B', [reps('rudern-stehend', main, 4, 6, { rir: '2–3', maxLb: first || second ? 45 : undefined, loadHint: first ? '45 lb (letzte Woche 40 lb × 8, 5RM war 50)' : second ? '45 lb wie vor der Pause (3 × 6 bei RIR 1)' : 'Gehen alle Sätze mit 6 bei RIR 2: eine Raste mehr' })], 150),
           superset('C', [reps('latzug-einarmig', 3, 6, 8, { perSide: true, rir: '2', loadHint: 'Sitz unterste Stufe, freie Hand an Lehne oder Sitz' }), reps('hanging-knee-raise', 3, 10, 12, { loadHint: 'Beine gestreckter heben, 3 s ablassen. Zieht es in der rechten Schulter: Dead Bug stattdessen' })], 30, 75),
           SEAT_OFF,
           superset('D', [reps('reverse-fly', 3, 12, 15, { rir: '1–2' }), reps('face-pull', 3, 12, 15, { rir: '1–2', loadHint: 'Mit den zwei Handgriffen (kein Umstecken im Supersatz)' })], 20, 60, 'Beide am Karabiner auf Schulterhöhe, nur die Seile wechseln'),
-          superset('E', [reps('bizeps-curl', 2, 8, 10, { rir: '1–2' }), reps('hammer-curl', 2, 8, 10, { rir: '1–2', loadHint: 'Letzte Woche 0 in Reserve: eine Wiederholung früher aufhören' })], 20, 45),
+          superset('E', [reps('bizeps-curl', 2, 8, 10, { rir: '1–2' }), reps('hammer-curl', 2, 8, 10, { rir: '1–2', loadHint: first ? 'Letzte Woche 0 in Reserve: eine Wiederholung früher aufhören' : undefined })], 20, 45),
           COOL_PULL,
         ],
       },
       {
-        key: `w${n}-cardio`, weekday: 4, title: 'Cardio drinnen: Intervalle + Zone 2', kind: 'cardio', minutes: first ? 45 : 50, focus: `Burpee-Intervalle ${intervals} Runden, Zone 2 ${z2} min`,
+        key: `w${n}-cardio`, weekday: 4, title: first ? 'Cardio drinnen: Intervalle + Zone 2' : 'Cardio: Intervalle + Laufband', kind: 'cardio', minutes: first ? 45 : 50, focus: `Burpee-Intervalle ${intervals} Runden, Zone 2 ${z2} min`,
         note: 'Die Kondition hat nachgelassen (Accumulator 41). Diese Einheit nicht ausfallen lassen; wenn es eng wird, lieber eine Kraft-Einheit kürzen.',
         segments: [
           WARM_CARDIO,
           { type: 'interval', label: 'A', rounds: intervals, workSec: 30, restSec: 60, exerciseId: 'burpee', description: `${intervals} × 30 s Burpees zügig / 60 s gehen. Puls am Ende der Runden 141–153. Wiederholungen je Runde in der Pause eintragen.`, alternative: 'Meldet sich die Schulter: Seil schnell. Bei Knieschmerz: Mountain Climbers.' },
-          { type: 'cardio', label: 'B', minutes: z2, exerciseId: 'laufen-z2', description: 'Zone 2. Standard drinnen: Seil 45 s / 15 s. Draußen durchgehend laufen bleibt möglich.', hrZone: '116–128', alternative: `Indoor: ${z2} min Seil 45 s / 15 s.`, altWorkSec: 45, altRestSec: 15 },
+          first
+            ? { type: 'cardio', label: 'B', minutes: z2, exerciseId: 'laufen-z2', description: 'Zone 2. Standard drinnen: Seil 45 s / 15 s. Draußen durchgehend laufen bleibt möglich.', hrZone: '116–128', alternative: `Indoor: ${z2} min Seil 45 s / 15 s.`, altWorkSec: 45, altRestSec: 15 }
+            : treadmill('B', z2, `${z2} min locker laufen mit 7,5–8,5 km/h. ${TALK_TEST}`),
           COOL_CARDIO,
         ],
       },
@@ -698,10 +709,161 @@ function buildBlock3Week(n: 10 | 11 | 12): Week {
   }
 }
 
+// ---------- Wiedereinstieg nach dem Infekt (Wochen 11 und 12, eingeschoben am 20.12.2026) ----------
+// Letztes Training Do 26.11. (Woche 10: Push, Beine, Pull), danach erst Zeitmangel, ab 30.11. Infekt (verschleimt, schlapp, kein Fieber,
+// Nacht-HRV zeitweise in den 30ern). Gut drei Wochen ohne Training; die Kalenderwochen ab 30.11. trägt der User in der App als Pause ein,
+// Woche 11 beginnt dann am Mo 21.12. Der Plan hat damit 19 Wochen. Woche 11: drei leichte Kraft-Einheiten (2 Sätze, rund 85 % der letzten
+// Lasten über hold + maxLb, RIR 3–4) und zwei lockere Läufe auf dem Laufband, keine Intervalle. Woche 12: gewohnte Aufteilung mit 3 Sätzen
+// bei RIR 2–3; die Lasten rechnet die App aus den Sätzen von Woche 11 um, maxLb hält sie unter dem Stand von vor der Pause.
+const REENTRY_RULE = 'Nur trainieren, wenn du dich gesund fühlst. Bei Schwindel, Druck auf der Brust, ungewohnter Atemnot oder Gliederschmerzen abbrechen und einen Tag aussetzen.'
+const PRESS_FORM = 'Sitz höchste Position, Griffe zweite Position von außen, Ellenbogen 45° am Körper'
+const w11: Week = {
+  number: 11,
+  title: 'Wiedereinstieg 1: leicht anfangen',
+  note: `Erste Woche nach gut drei Wochen Pause (Infekt). Drei leichte Kraft-Einheiten: 2 Sätze, rund 85 % der letzten Lasten, 3–4 Wiederholungen in Reserve. Dazu zwei lockere Läufe auf dem Laufband. Keine Intervalle, kein Finisher, keine Max-Versuche: Ziel ist, ohne starken Muskelkater durch die Woche zu kommen. ${REENTRY_RULE} Über Weihnachten Einheiten mit „Tag in dieser Woche“ verschieben; fällt eine aus, dann am ehesten der zweite Lauf.`,
+  sessions: [
+    {
+      key: 'w11-beine', weekday: 1, title: 'Beine + Hüfte (leicht)', kind: 'kraft', minutes: 45, focus: '2 Sätze, rund 85 %, RIR 3–4',
+      note: `Wiedereinstieg: die Obergrenzen an den Übungen einhalten, auch wenn es sich leicht anfühlt. Der Muskelkater nach einer Pause kommt vom Ablassen, nicht vom Gewicht. ${ELBOW_RULE}`,
+      segments: [
+        WARM_LEGS,
+        straight('A', [reps('kabel-kniebeuge', 2, 8, 10, { rir: '3–4', tempo: '3-1-1', hold: true, maxLb: 62.5, loadHint: '60–62,5 lb (vor der Pause 72,5 lb × 6)' })], 120),
+        straight('B', [reps('rdl', 2, 8, 10, { rir: '3–4', hold: true, maxLb: 110, loadHint: '105–110 lb (vor der Pause 125 lb × 8), 3 s ablassen, ohne Pause unten' })], 120),
+        superset('C', [reps('split-squat', 2, 8, 8, { perSide: true, rir: '3–4', hold: true, maxLb: 27.5, loadHint: '25–27,5 lb (vor der Pause 32,5 lb)' }), reps('hueftabduktion', 2, 15, 15, { perSide: true, hold: true, maxLb: 15 })], 30, 75),
+        superset('D', [reps('wadenheben', 2, 12, 12, { rir: '3', hold: true }), reps('dead-bug', 2, 10, 10, { perSide: true, note: 'Langsam, Arm und Bein ganz strecken' })], 20, 45),
+        COOL_LEGS,
+      ],
+    },
+    {
+      key: 'w11-lauf1', weekday: 2, title: 'Laufband: locker laufen', kind: 'cardio', minutes: 40, focus: '5 min gehen, 20 min laufen',
+      note: 'Etwas kürzer als dein Test vom 18.12. Tempo so, dass du dich unterhalten könntest. Knie im Kurz-Check über 2: nur zügig gehen (6 km/h, wenn möglich mit Steigung).',
+      segments: [
+        WARM_CARDIO,
+        treadmill('A', 25, `5 min gehen mit 6 km/h, dann 20 min locker laufen mit 7,5–8 km/h. ${TALK_TEST}`),
+        COOL_CARDIO,
+      ],
+    },
+    {
+      key: 'w11-ok', weekday: 3, title: 'Oberkörper (leicht)', kind: 'kraft', minutes: 45, focus: 'Drücken und Ziehen, 2 Sätze, RIR 3–4',
+      note: `Wiedereinstieg: Obergrenzen einhalten. ${SHOULDER_RULE}`,
+      segments: [
+        WARM_PUSH,
+        straight('A', [reps('schraegdruecken', 2, 10, 12, { rir: '3–4', tempo: '3-1-1', hold: true, maxLb: 32.5, loadHint: `30–32,5 lb (vor der Pause 35 lb × 10). ${PRESS_FORM}` })], 90),
+        straight('B', [reps('pullup', 2, 5, 6, { rir: '3–4', hold: true, loadHint: 'Vor der Pause 4 × 8. Heute 2 × 5–6 und deutlich vor dem Limit aufhören' })], 120),
+        straight('C', [reps('rudern-stehend', 2, 8, 10, { rir: '3–4', hold: true, maxLb: 37.5, loadHint: '35–37,5 lb (vor der Pause 45 lb × 6)' })], 90),
+        superset('D', [reps('latzug-einarmig', 2, 10, 10, { perSide: true, rir: '3–4', hold: true, maxLb: 45, loadHint: '42,5–45 lb (vor der Pause 50 lb × 10). Sitz unterste Stufe' }), reps('dead-bug', 2, 10, 10, { perSide: true })], 30, 75),
+        SEAT_OFF,
+        straight('E', [reps('face-pull', 2, 15, 15, { rir: '3', hold: true, maxLb: 15, loadHint: 'Mit dem Trizepsseil' })], 45),
+        straight('F', [reps('seitheben', 2, 12, 15, { perSide: true, rir: '3', hold: true, maxLb: 12.5, loadHint: '10–12,5 lb, nur bis Schulterhöhe und leicht nach vorn versetzt' })], 45),
+        straight('G', [p('plank', 2, { seconds: 60, note: 'Haltezeit wählbar, nicht bis zum Maximum' })], 45),
+        COOL_PUSH,
+      ],
+    },
+    {
+      key: 'w11-lauf2', weekday: 4, title: 'Laufband: locker laufen', kind: 'cardio', minutes: 45, focus: '5 min gehen, 25 min laufen',
+      note: 'Wie am Dienstag, fünf Minuten länger. War der Dienstag anstrengend oder melden sich die Knie: bei 20 min bleiben.',
+      segments: [
+        WARM_CARDIO,
+        treadmill('A', 30, `5 min gehen mit 6 km/h, dann 25 min locker laufen mit 7,5–8 km/h. ${TALK_TEST}`),
+        COOL_CARDIO,
+      ],
+    },
+    {
+      key: 'w11-full', weekday: 5, title: 'Ganzkörper (leicht)', kind: 'kraft', minutes: 45, focus: 'Zweite Runde für alles, 2 Sätze, kein Finisher',
+      note: `Wiedereinstieg: Obergrenzen einhalten, kein Finisher. ${SHOULDER_RULE}`,
+      segments: [
+        WARM_FULL,
+        superset('A', [reps('pushup', 2, 15, 20, { rir: '4+', loadHint: 'Goliaz-Push-Ups im 3-Sekunden-Takt, locker (vor der Pause 3 × 30)' }), reps('latzug-eng', 2, 10, 10, { rir: '3–4', hold: true, loadHint: 'Ein bis zwei Rasten unter der letzten Last' })], 30, 90),
+        superset('B', [reps('schraegdruecken', 2, 10, 12, { rir: '3–4', tempo: '3-1-1', hold: true, maxLb: 32.5, loadHint: `Wie am Mittwoch. ${PRESS_FORM}` }), reps('rudern-einarmig', 2, 10, 10, { perSide: true, rir: '3–4', hold: true, loadHint: 'Ein bis zwei Rasten unter der letzten Last' })], 30, 90),
+        SEAT_OFF,
+        straight('C', [reps('kabel-kniebeuge', 2, 8, 10, { rir: '3–4', tempo: '3-1-1', hold: true, maxLb: 62.5, loadHint: 'Wie am Montag' })], 120),
+        straight('D', [reps('hueftstrecken', 2, 12, 12, { perSide: true, rir: '3', hold: true })], 45),
+        straight('E', [reps('pallof', 2, 10, 10, { perSide: true, hold: true, loadHint: 'Leicht beginnen, Arme langsam strecken und 2 s halten, Rumpf dreht nicht mit' })], 45),
+        COOL_FULL,
+      ],
+    },
+  ],
+}
+
+const w12: Week = {
+  number: 12,
+  title: 'Wiedereinstieg 2: zurück zur gewohnten Woche',
+  note: `Gewohnte Aufteilung mit 3 Sätzen, 6–10 Wdh. bei RIR 2–3. Die App rechnet die Lasten aus den Sätzen der Vorwoche um; die Obergrenzen liegen eine bis zwei Rasten unter dem Stand von vor der Pause. Burpee-Intervalle kommen mit 6 Runden zurück, wenn die Nacht-HRV wieder im gewohnten Bereich (45–50) liegt. Samstag optional 30 min locker auf dem Laufband (Freies Training). ${REENTRY_RULE} Ab Woche 13 geht Block 3 mit 4–6 Wdh. weiter.`,
+  sessions: [
+    {
+      key: 'w12-beine', weekday: 1, title: 'Beine + Hüfte (Aufbau)', kind: 'kraft', minutes: 55, focus: '3 Sätze, RIR 2–3, Swings wieder dabei',
+      note: ELBOW_RULE,
+      segments: [
+        WARM_LEGS,
+        straight('Power', [reps('kb-swing', 3, 10, 10, { loadHint: 'Kettlebell 8 kg, explosiv aus der Hüfte. Kein Ermüdungssatz' })], 60),
+        straight('A', [reps('kabel-kniebeuge', 3, 6, 8, { rir: '2–3', tempo: '3-1-1', maxLb: 67.5, loadHint: '65–67,5 lb' })], 150),
+        straight('B', [reps('rdl', 3, 6, 8, { rir: '2–3', tempo: '3-1-1', maxLb: 120, loadHint: '115–120 lb, 3 s ablassen. Die 2 s Pause unten kommt in Woche 13 zurück' })], 120),
+        superset('C', [reps('split-squat', 3, 8, 8, { perSide: true, rir: '2–3', maxLb: 30 }), reps('hueftabduktion', 2, 15, 15, { perSide: true, maxLb: 17.5 })], 30, 75),
+        SEAT_ON,
+        superset('D', [reps('beinbeuger', 2, 8, 10, { perSide: true, tempo: '3-1-3', rir: '2', hold: true }), reps('beinstrecker', 2, 10, 12, { tempo: '3-1-3', rir: '2–3', hold: true, maxLb: 42.5, loadHint: '40–42,5 lb, RIR 2–3 einhalten (Knieschonung)' })], 30, 75),
+        COOL_LEGS,
+      ],
+    },
+    {
+      key: 'w12-push', weekday: 2, title: 'Push (Aufbau)', kind: 'kraft', minutes: 50, focus: 'Schrägdrücken bis 35 lb, Push-Ups',
+      note: `${SHOULDER_RULE} War die Nacht nach der letzten Drück-Einheit schlechter: Last der Vorwoche, nicht steigern.`,
+      segments: [
+        WARM_PUSH,
+        straight('A', [reps('schraegdruecken', 3, 8, 10, { rir: '3', tempo: '3-1-1', maxLb: 35, loadHint: `35 lb wie vor der Pause. ${PRESS_FORM}` })], 120),
+        straight('B', [reps('pushup', 3, 20, 25, { rir: '3', loadHint: 'Goliaz-Push-Ups im 3-Sekunden-Takt, Ellenbogen nah am Körper (vor der Pause 3 × 30)' })], 90),
+        SEAT_OFF,
+        straight('C', [reps('seitheben', 2, 12, 15, { perSide: true, rir: '2–3', maxLb: 12.5, loadHint: '12,5 lb, nur bis Schulterhöhe und leicht nach vorn versetzt' })], 45),
+        straight('D', [reps('trizepsdruecken', 2, 10, 12, { rir: '2–3', hold: true, maxLb: 17.5, loadHint: '17,5 lb (20 lb war laut deiner Bemerkung zu viel). Mit dem Trizepsseil am Lat-Tower' })], 60),
+        straight('E', [reps('face-pull', 2, 12, 15, { rir: '2', loadHint: 'Trizepsseil auf die Karabiner auf Schulterhöhe umhängen' })], 45),
+        straight('F', [p('plank', 2, { seconds: 75, note: 'Haltezeit wählbar, nicht bis zum Maximum' })], 45),
+        COOL_PUSH,
+      ],
+    },
+    {
+      key: 'w12-pull', weekday: 3, title: 'Pull (Aufbau)', kind: 'kraft', minutes: 55, focus: 'Pull-Ups 3 × 6–7, Rudern bis 42,5 lb',
+      segments: [
+        WARM_PULL,
+        straight('A', [reps('pullup', 3, 6, 7, { rir: '2', loadHint: 'Ohne Zusatzlast, 2 in Reserve lassen. 4 × 8 kommt in Woche 13 zurück' })], 150),
+        straight('B', [reps('rudern-stehend', 3, 6, 8, { rir: '2–3', maxLb: 42.5, loadHint: '40–42,5 lb' })], 120),
+        superset('C', [reps('latzug-einarmig', 3, 8, 10, { perSide: true, rir: '2–3', maxLb: 47.5, loadHint: 'Sitz unterste Stufe, freie Hand an Lehne oder Sitz' }), reps('hanging-knee-raise', 2, 10, 10, { loadHint: 'Zieht es in der rechten Schulter: Dead Bug stattdessen' })], 30, 75),
+        SEAT_OFF,
+        superset('D', [reps('reverse-fly', 2, 12, 15, { rir: '2' }), reps('face-pull', 2, 12, 15, { rir: '2', loadHint: 'Mit den zwei Handgriffen (kein Umstecken im Supersatz)' })], 20, 60, 'Beide am Karabiner auf Schulterhöhe, nur die Seile wechseln'),
+        superset('E', [reps('bizeps-curl', 2, 10, 12, { rir: '2', hold: true }), reps('hammer-curl', 2, 10, 12, { rir: '2', hold: true })], 20, 45),
+        COOL_PULL,
+      ],
+    },
+    {
+      key: 'w12-cardio', weekday: 4, title: 'Cardio: Intervalle + Laufband', kind: 'cardio', minutes: 50, focus: 'Burpee-Intervalle 6 Runden, 25 min Laufband',
+      note: 'Intervalle nur, wenn die Nacht-HRV wieder bei 45–50 liegt und du dich ganz gesund fühlst. Sonst Block A überspringen und 30 min locker laufen.',
+      segments: [
+        WARM_CARDIO,
+        { type: 'interval', label: 'A', rounds: 6, workSec: 30, restSec: 60, exerciseId: 'burpee', description: '6 × 30 s Burpees kontrolliert / 60 s gehen, etwa 80 % deines gewohnten Tempos. Wiederholungen je Runde in der Pause eintragen.', alternative: 'Meldet sich die Schulter: Seil schnell. Bei Knieschmerz: Mountain Climbers.' },
+        treadmill('B', 25, `25 min locker laufen mit 7,5–8 km/h. ${TALK_TEST}`),
+        COOL_CARDIO,
+      ],
+    },
+    {
+      key: 'w12-full', weekday: 5, title: 'Ganzkörper + Power', kind: 'kraft', minutes: 55, focus: 'Zweite Runde Drücken und Ziehen, Swings, Finisher locker',
+      note: `Zweite, leichtere Drück-Einheit der Woche. ${SHOULDER_RULE}`,
+      segments: [
+        WARM_FULL,
+        superset('A', [reps('pushup', 3, 20, 25, { rir: '3', loadHint: 'Goliaz-Push-Ups im 3-Sekunden-Takt' }), reps('latzug-eng', 3, 8, 10, { rir: '2–3' })], 30, 90),
+        superset('B', [reps('schraegdruecken', 2, 10, 12, { rir: '3', tempo: '3-1-1', maxLb: 32.5, loadHint: `Technik-Sätze mit 32,5 lb, leichter als am Dienstag. ${PRESS_FORM}` }), reps('rudern-einarmig', 3, 8, 10, { perSide: true, rir: '2–3' })], 30, 90),
+        SEAT_OFF,
+        straight('Power', [reps('kb-swing', 3, 10, 10, { loadHint: 'Kettlebell 8 kg, explosiv aus der Hüfte, Arme locker' })], 60),
+        straight('C', [reps('hueftstrecken', 2, 12, 12, { perSide: true, rir: '2' })], 45),
+        straight('D', [reps('pallof', 2, 10, 10, { perSide: true })], 45),
+        { type: 'amrap', label: 'Finisher', minutes: 6, exercises: [{ exerciseId: 'burpee', reps: 5 }, { exerciseId: 'pushup', reps: 10 }, { exerciseId: 'kniebeuge-bw', reps: 15 }], countLabel: 'Runden', description: 'Gleichmäßig durcharbeiten, etwa 80 %. Kein Vergleichstest.' },
+        COOL_FULL,
+      ],
+    },
+  ],
+}
+
 const placeholder = (n: number, block: Block): Week => ({
   number: n,
-  title: `Block ${block.number} „${block.name}“`,
-  note: 'Die Einheiten dieses Blocks werden noch ausgearbeitet.',
+  title: n === 15 ? 'Challenge-Woche' : `Block ${block.number} „${block.name}“`,
+  note: n === 15 ? 'Wird nach den Wochen 12 und 13 ausgearbeitet: Accumulator, Pull-Ups, Rudern und Kniebeuge; Drück-Tests nur bei ruhiger Schulter. Mobility-Check in dieser Woche.' : 'Die Einheiten dieses Blocks werden noch ausgearbeitet.',
   sessions: [],
 })
 
@@ -716,9 +878,11 @@ export const WEEKS: Week[] = [
   w8,
   w9,
   buildBlock3Week(10),
-  buildBlock3Week(11),
-  buildBlock3Week(12),
-  ...[13, 14, 15, 16, 17].map((n) => placeholder(n, BLOCKS.find((b) => b.weeks.includes(n))!)),
+  w11,
+  w12,
+  buildBlock3Week(13),
+  buildBlock3Week(14),
+  ...[15, 16, 17, 18, 19].map((n) => placeholder(n, BLOCKS.find((b) => b.weeks.includes(n))!)),
 ]
 
 export const weekByNumber = (n: number) => WEEKS.find((w) => w.number === n)

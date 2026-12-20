@@ -87,16 +87,18 @@ describe('Übungsbibliothek', () => {
   })
 })
 
-describe('Block 3 (Wochen 10–12)', () => {
-  const weeks = WEEKS.filter((w) => w.number >= 10 && w.number <= 12)
-  const prescriptions = (s: Session) => s.segments.flatMap((seg) => (seg.type === 'block' ? seg.exercises : []))
+const prescriptions = (s: Session) => s.segments.flatMap((seg) => (seg.type === 'block' ? seg.exercises : []))
+const capOf = (week: number, exerciseId: string) => Math.max(...WEEKS[week - 1].sessions.flatMap(prescriptions).filter((e) => e.exerciseId === exerciseId).map((e) => e.maxLb!))
+
+describe('Block 3 (Wochen 10, 13 und 14)', () => {
+  const weeks = WEEKS.filter((w) => [10, 13, 14].includes(w.number))
 
   it('fünf Einheiten Mo–Fr je Woche', () => {
     expect(weeks.length).toBe(3)
     for (const w of weeks) expect(w.sessions.map((s) => s.weekday), `Woche ${w.number}`).toEqual([1, 2, 3, 4, 5])
   })
 
-  it('Schulter-Regeln: Schrägdrücken gedeckelt, nichts über Kopf, Dips erst ab Woche 11, Latzug einarmig', () => {
+  it('Schulter-Regeln: Schrägdrücken gedeckelt, nichts über Kopf, Dips erst nach Woche 10, Latzug einarmig', () => {
     for (const w of weeks) {
       const all = w.sessions.flatMap(prescriptions)
       const ids = all.map((e) => e.exerciseId)
@@ -109,8 +111,44 @@ describe('Block 3 (Wochen 10–12)', () => {
       expect(press.length).toBe(2)
       for (const e of press) expect(e.maxLb, `Woche ${w.number}`).toBeLessThanOrEqual(47.5)
     }
-    const caps = weeks.map((w) => Math.max(...w.sessions.flatMap(prescriptions).filter((e) => e.exerciseId === 'schraegdruecken').map((e) => e.maxLb!)))
-    expect(caps).toEqual([40, 45, 47.5])
+    expect(weeks.map((w) => capOf(w.number, 'schraegdruecken'))).toEqual([40, 42.5, 45])
+  })
+})
+
+describe('Wiedereinstieg nach dem Infekt (Wochen 11 und 12)', () => {
+  const [w11, w12] = [WEEKS[10], WEEKS[11]]
+
+  it('der Plan hat 19 Wochen, ab Woche 15 noch ohne Einheiten', () => {
+    expect(WEEKS.length).toBe(19)
+    expect(WEEKS.filter((w) => w.sessions.length === 0).map((w) => w.number)).toEqual([15, 16, 17, 18, 19])
+    for (const w of [w11, w12]) expect(w.sessions.map((s) => s.weekday), `Woche ${w.number}`).toEqual([1, 2, 3, 4, 5])
+  })
+
+  it('Woche 11: höchstens 2 Sätze, Lasten gehalten, keine Intervalle, Tests oder Finisher, zwei Läufe', () => {
+    for (const s of w11.sessions) {
+      expect(s.segments.some((seg) => ['interval', 'amrap', 'test', 'challenge'].includes(seg.type)), s.key).toBe(false)
+      for (const e of prescriptions(s)) {
+        expect(e.sets, `${s.key} ${e.exerciseId}`).toBeLessThanOrEqual(2)
+        if (EXERCISE_MAP[e.exerciseId].loadType === 'bioforce') expect(e.hold, `${s.key} ${e.exerciseId}`).toBe(true)
+      }
+    }
+    const runs = w11.sessions.flatMap((s) => s.segments).filter((seg) => seg.type === 'cardio')
+    expect(runs.map((seg) => seg.type === 'cardio' && seg.exerciseId)).toEqual(['laufen-z2', 'laufen-z2'])
+  })
+
+  it('Obergrenzen steigen von Woche 11 über 12 bis zum Stand von vor der Pause (Woche 13)', () => {
+    for (const id of ['kabel-kniebeuge', 'rudern-stehend', 'schraegdruecken']) {
+      expect(capOf(11, id), id).toBeLessThan(capOf(12, id))
+      expect(capOf(12, id), id).toBeLessThan(capOf(13, id))
+    }
+    expect([capOf(11, 'kabel-kniebeuge'), capOf(12, 'kabel-kniebeuge'), capOf(13, 'kabel-kniebeuge')]).toEqual([62.5, 67.5, 72.5])
+  })
+
+  it('Schulter-Regeln gelten weiter: keine Dips, nichts über Kopf', () => {
+    for (const w of [w11, w12]) {
+      const ids = w.sessions.flatMap(prescriptions).map((e) => e.exerciseId)
+      for (const id of ['dips', 'schulterdruecken', 'trizeps-ueberkopf', 'latzug']) expect(ids, `Woche ${w.number}`).not.toContain(id)
+    }
   })
 })
 

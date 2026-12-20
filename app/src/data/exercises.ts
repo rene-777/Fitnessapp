@@ -434,8 +434,10 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'laufen-z2', name: 'Laufen Zone 2', category: 'cardio',
     primary: ['cardio'], secondary: ['waden', 'quadrizeps'], loadType: 'none', unit: 'meters',
-    equipment: 'Draußen, Polar-Armgurt',
-    steps: ['Herzfrequenz 116–128. Test: Du kannst in ganzen Sätzen sprechen.', 'Kurze Schritte, hohe Frequenz (170–180 pro Minute), Fuß unter dem Körper aufsetzen.'],
+    equipment: 'Laufband (CardioStrong TX90) oder draußen, Polar-Armgurt',
+    steps: ['Laufband: 5 min gehen mit 6 km/h, dann locker laufen mit 7,5–8,5 km/h.', 'Maßstab ist der Sprechtest: Du kannst in ganzen Sätzen sprechen. Herzfrequenz als Richtwert 116–128.', 'Kurze Schritte, hohe Frequenz (170–180 pro Minute), Fuß unter dem Körper aufsetzen.'],
+    tips: ['Sicherheitsclip anstecken, in der Mitte des Bandes laufen, nicht an den Griffen festhalten.', 'Wirkt die Pulsanzeige zu hoch: direkt nach dem Lauf 15 s am Hals zählen (× 4) und vergleichen.'],
+    knee: 'Melden sich die Knie: zügig gehen statt laufen (6 km/h, wenn möglich mit Steigung).',
   },
   {
     id: 'walk-run', name: 'Walk-Run', category: 'cardio',
@@ -447,7 +449,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'laufintervall', name: 'Laufintervalle', category: 'cardio',
     primary: ['cardio'], secondary: ['quadrizeps', 'waden'], loadType: 'none', unit: 'seconds',
-    equipment: 'Draußen',
+    equipment: 'Laufband oder draußen',
     steps: ['Nach 10 min Aufwärmen. Zügig, aber kein Sprint.', 'Pausen gehend oder trabend.'],
   },
   {

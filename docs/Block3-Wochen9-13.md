@@ -1,6 +1,6 @@
-# Block 3 „Kraft & Power“ – Wochen 9–13
+# Block 3 „Kraft & Power“ – Wochen 9–15
 
-Block 3 hat seit dem 15.11.2026 fünf Wochen: Woche 9 ist eine eingeschobene Übergangswoche, die eigentliche Arbeit (4–6 Wdh.) läuft in den Wochen 10–12, Woche 13 ist die Challenge-Woche. Der Gesamtplan hat damit 17 Wochen und endet am So 17.01.2027; Block 4 liegt auf den Wochen 14–17. Stand: Woche 9 ist als Daten fertig (`w9` in `plan.ts`), Wochen 10–13 sind Platzhalter.
+**Stand 20.12.2026:** Block 3 hat sieben Wochen. Woche 9 Übergangswoche (Schulter), Woche 10 Kraft, **Wochen 11–12 Wiedereinstieg nach dem Infekt** (Abschnitte 7–9), Wochen 13–14 Kraft (die früheren Wochen 11–12), Woche 15 Challenge. Block 4 liegt auf den Wochen 16–19, der Plan hat 19 Wochen. Die drei ausgefallenen Kalenderwochen (30.11.–20.12.) trägt der User in der App als Pause ein; Woche 11 beginnt dann am Mo 21.12.2026, der Plan endet am So 21.02.2027. Der Dateiname ist geblieben. Die Abschnitte 1–6 sind Chronik; wo dort „Woche 11/12/13“ steht, sind heute die Wochen 13/14/15 gemeint.
 
 ## 1. Ausgangslage: Ergebnisse der Kraft-Challenge (Woche 8, Export vom 15.11.2026)
 
@@ -123,6 +123,54 @@ Gesteigert wird nur, wenn die Nacht nach der letzten Drück-Einheit nicht schlec
 
 **Wünsche des Users (22.11.):** Pull-Ups ohne Zusatzlast, bis 20 am Stück gehen (Stand 15); Steigerung über die Wiederholungen (4 × 8, bisher 8/7/8/7). Statt Defizit-Push-Ups normale Goliaz-Push-Ups im 3-Sekunden-Takt mit 25–30 je Satz, weil sie die Schulter weniger belasten und auf sein Ziel von 100 am Stück einzahlen.
 
-## 7. Woche 13 (offen)
+## 7. Woche 10 und die Pause (Export vom 20.12.2026)
 
-Challenge-Woche mit Mobility-Check, Fotos am Montag der Woche 14. Auszuarbeiten nach der Auswertung von Woche 10/11: Accumulator, Pull-Ups, Rudern und Kniebeuge sind sicher dabei; Schrägdrücken-5RM und Dips-Max nur bei ruhiger Schulter.
+Woche 10 mit drei von fünf Einheiten, Knie durchgehend 0, Gewicht 73,6 kg (05.12.; 74,6–75,3 kg Ende November).
+
+| Tag | Einheit | Ergebnis |
+|---|---|---|
+| Mo 23.11. | Push (60 min) | Schrägdrücken 3 × 10 mit 35 lb (RIR 3), Push-Ups 3 × 30 im 3-Sekunden-Takt unbroken (RIR 4), Seitheben 12,5 lb × 15, Trizepsdrücken 20 → 17,5 lb × 12 (RIR 1; Bemerkung: 20 lb „vielleicht 2,5 lb zu viel“), Plank 2 × 90 s |
+| Mi 25.11. | Beine (57 min) | Swings 3 × 15, Kabel-Kniebeuge 3 × 6 mit 72,5 lb (RIR 2), RDL 3 × 8 mit 125 lb (RIR 2/2/1), Split Squat 32,5 lb × 8, Beinstrecker 45 lb × 12 (RIR 2/1) |
+| Do 26.11. | Pull (66 min) | Pull-Ups 4 × 8 (RIR 4/3/1/0), Rudern stehend 3 × 6 mit 45 lb (RIR 1), Latzug einarmig 45 → 50 lb × 10, Hammer-Curls mit zwei 10-kg-Kurzhanteln |
+
+Nicht gemacht: Cardio und Ganzkörper + Power. **Danach Pause:** ab 27.11. keine Zeit, ab spätestens 30.11. Infekt (stark verschleimt, abgeschlagen, wenig Schlaf, kein Fieber; Nacht-HRV zeitweise in den 30ern). Am 20.12. weitgehend erholt (noch leicht verschleimt, nachts ohne Nasenspray). Gut drei Wochen ohne Krafttraining.
+
+## 8. Laufband (seit Dezember 2026)
+
+Im Haus steht ein **CardioStrong TX90** (Baujahr 2020). Läufe sind damit wieder planbar; Zone 2 läuft ab jetzt auf dem Laufband statt mit dem Seil (Seil 45/15 bleibt die Alternative), die Burpee-Intervalle bleiben.
+
+**Erster Lauf, Fr 18.12.2026** (Garmin Connect, Puls über den Polar-Armgurt): 5 min mit 6 km/h, 25 min mit 8 km/h; 30:25 min, Ø Puls 144, max. 159, Schrittfrequenz Ø 162, Training Effect aerob 3,7 („Schwelle“), 322 kcal.
+
+**Pulsanzeige:** Der User hält die Werte für deutlich zu hoch (gefühlt locker). Beides ist möglich: Ein optischer Armgurt kann beim Laufen auf die Schrittfrequenz einrasten; andererseits sind 8 km/h rund 80 % seines Cooper-Tempos (1950 m in 12 min = 9,75 km/h, 01.10.), und nach drei Wochen Infekt liegt der Puls bei gleichem Tempo meist höher. Geklärt wird es so: direkt nach dem Lauf 15 s am Hals zählen (× 4) und mit der Anzeige vergleichen, beide Werte in die Bemerkung; dazu der Screenshot „Diagramme“ aus Garmin Connect (Verlauf von Puls und Schrittfrequenz). **Bis dahin steuert der Sprechtest** (ganze Sätze ohne Luftholen), nicht der Pulswert.
+
+## 9. Wiedereinstieg: Wochen 11 und 12 (ausgearbeitet am 20.12.2026)
+
+Grundlage: Nach drei bis vier Wochen Pause geht wenig Muskelmasse verloren, die Kraft kommt in zwei bis drei Wochen zurück; verloren geht vor allem der Schutz vor Muskelkater und ein Teil der Ausdauer. Nach einem Infekt wird zuerst der Umfang, dann die Intensität gesteigert. In der App: `w11` und `w12` in `plan.ts`.
+
+**Woche 11 (ab Mo 21.12.): leicht anfangen.** Drei Kraft-Einheiten mit 2 Sätzen, rund 85 % der letzten Lasten (`hold` + `maxLb`), RIR 3–4; zwei lockere Läufe. Keine Intervalle, kein Finisher, keine Max-Versuche. Einheiten rund 45 min.
+
+| Tag | Einheit | Inhalt |
+|---|---|---|
+| Mo | Beine + Hüfte (leicht) | Kabel-Kniebeuge 2 × 8–10 bis 62,5 lb, RDL 2 × 8–10 bis 110 lb (ohne Pause unten), Split Squat 2 × 8 bis 27,5 lb + Hüftabduktion, Wadenheben + Dead Bug. Kein Sitz-Umbau |
+| Di | Laufband | 5 min gehen (6 km/h), 20 min locker laufen (7,5–8 km/h) |
+| Mi | Oberkörper (leicht) | Schrägdrücken 2 × 10–12 bis 32,5 lb, Pull-Ups 2 × 5–6, Rudern stehend 2 × 8–10 bis 37,5 lb, Latzug einarmig 2 × 10 bis 45 lb + Dead Bug, Sitz abbauen, Face Pulls, Seitheben, Plank 2 × 60 s |
+| Do | Laufband | 5 min gehen, 25 min locker laufen |
+| Fr | Ganzkörper (leicht) | Push-Ups 2 × 15–20 + Latzug eng 2 × 10, Schrägdrücken 2 × 10–12 + einarmiges Rudern 2 × 10, Sitz abbauen, Kabel-Kniebeuge 2 × 8–10, Hüftstrecken, Pallof Press |
+
+**Woche 12 (ab Mo 28.12.): zurück zur gewohnten Woche.** 3 Sätze, 6–10 Wdh., RIR 2–3; die App rechnet die Lasten aus den Sätzen von Woche 11 um, Obergrenzen eine bis zwei Rasten unter dem Stand von vor der Pause.
+
+| Tag | Einheit | Inhalt |
+|---|---|---|
+| Mo | Beine + Hüfte (Aufbau) | Swings 3 × 10, Kabel-Kniebeuge 3 × 6–8 bis 67,5 lb, RDL 3 × 6–8 bis 120 lb, Split Squat 3 × 8 bis 30 lb + Hüftabduktion, Sitz anbringen, Beinbeuger + Beinstrecker (bis 42,5 lb) |
+| Di | Push (Aufbau) | Schrägdrücken 3 × 8–10 bis 35 lb, Push-Ups 3 × 20–25, Sitz abbauen, Seitheben, Trizepsdrücken bis 17,5 lb, Face Pulls, Plank 2 × 75 s |
+| Mi | Pull (Aufbau) | Pull-Ups 3 × 6–7, Rudern stehend 3 × 6–8 bis 42,5 lb, Latzug einarmig 3 × 8–10 bis 47,5 lb + Hanging Knee Raises, Sitz abbauen, Reverse Flys + Face Pulls, Curls |
+| Do | Cardio | Burpee-Intervalle 6 × 30 s / 60 s bei etwa 80 % (nur bei normaler Nacht-HRV 45–50, sonst weglassen), 25 min Laufband |
+| Fr | Ganzkörper + Power | Push-Ups 3 × 20–25 + Latzug eng, Schrägdrücken 2 × 10–12 mit 32,5 lb + einarmiges Rudern, Sitz abbauen, Swings, Hüftstrecken, Pallof Press, AMRAP 6 locker |
+
+Samstag optional 30 min locker auf dem Laufband als freies Training. Regel für beide Wochen: nur gesund trainieren; bei Schwindel, Druck auf der Brust, ungewohnter Atemnot oder Gliederschmerzen abbrechen.
+
+## 10. Wochen 13–15
+
+**Wochen 13 und 14 (ab Mo 04.01. und 11.01.2027)** sind die früheren Wochen 11 und 12 (Abschnitt 6) mit diesen Änderungen: Schrägdrücken bis 42,5 lb (Woche 13, freitags 37,5 lb) und 45 lb (Woche 14, freitags 40 lb); in Woche 13 höchstens die Lasten von vor der Pause (Kabel-Kniebeuge 72,5 lb, Rudern stehend 45 lb); Burpee-Intervalle 8 und 9 Runden; Zone 2 25 min auf dem Laufband.
+
+**Woche 15 (ab Mo 18.01.2027, offen):** Challenge-Woche mit Mobility-Check, Fotos am Montag der Woche 16. Auszuarbeiten nach der Auswertung der Wochen 12/13: Accumulator, Pull-Ups, Rudern und Kniebeuge sind sicher dabei; Schrägdrücken-5RM und Dips-Max nur bei ruhiger Schulter.

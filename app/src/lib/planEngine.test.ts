@@ -123,7 +123,7 @@ describe('Hilfsfunktionen', () => {
     expect(dayInfo('2026-09-27', start).kind).toBe('ruhe')
     expect(dayInfo('2026-11-02', start)).toMatchObject({ week: 7, kind: 'frei' })
     expect(dayInfo('2026-11-07', start)).toMatchObject({ week: 7, kind: 'training' })
-    expect(dayInfo('2027-01-18', start).kind).toBe('nachher')
+    expect(dayInfo('2027-02-01', start).kind).toBe('nachher')
   })
   it('challengeStatus rechnet Wochenziele aus den Benchmarks und zählt erledigte Wiederholungen', () => {
     const st = challengeStatus([], [], 0.2)

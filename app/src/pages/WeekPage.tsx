@@ -3,7 +3,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { saveProfile, useProfile } from '../hooks/useProfile'
 import { WEEKDAY_SHORT, addDays, dateOf, fmtDate, isPausedDate, mondayOfWeek, planWeekOf, today, weekdayOf } from '../lib/dates'
-import { calOf, withPause, withoutMoves, withoutPause } from '../lib/planShift'
+import { calOf, missedWeeks, withPause, withoutMoves, withoutPause } from '../lib/planShift'
+import { lastTrainedWeek } from '../lib/workouts'
+import MissedWeeksCard from '../components/MissedWeeksCard'
 import { blockLabel } from '../lib/planEngine'
 import { WEEKS, weekByNumber } from '../data/plan'
 
@@ -15,8 +17,11 @@ export default function WeekPage() {
   const n = params.n ? Number(params.n) : current
   const week = weekByNumber(n)
   const workouts = useLiveQuery(() => (profile ? db.workouts.where('[profileId+week]').equals([profile.id, n]).toArray() : []), [profile?.id, n])
+  const lastWeek = useLiveQuery(async () => (profile ? lastTrainedWeek(await db.workouts.where('profileId').equals(profile.id).toArray()) : 0), [profile?.id])
   if (!profile || !week) return null
   const todayStr = today()
+  // Ausgefallene Wochen (z. B. Krankheit): auf allen betroffenen Wochen anbieten, sie als Pause einzutragen
+  const missed = lastWeek ? missedWeeks(lastWeek, WEEKS.length, calOf(profile), todayStr) : undefined
 
   const monday = mondayOfWeek(cal, n)
   const fmtShort = (d: string) => fmtDate(d, { day: '2-digit', month: '2-digit' })
@@ -48,6 +53,7 @@ Die Kalenderwoche ${fmtShort(monday)}–${fmtShort(addDays(monday, 6))} wird zur
           <button className="btn-ghost px-3 py-1.5 text-sm shrink-0" onClick={() => { if (confirm('Pause aufheben? Diese und alle folgenden Wochen rücken wieder eine Woche nach vorn.')) void saveProfile(withoutPause(profile, pauseBefore)) }}>Aufheben</button>
         </div>
       )}
+      {missed && n >= missed.week && <MissedWeeksCard profile={profile} missed={missed} />}
       {week.note && <div className="card text-sm text-muted">{week.note}</div>}
 
       <div className="space-y-2">
